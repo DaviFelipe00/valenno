@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useLanguage } from '../../context/LanguageContext';
 
 const BRAND = '#1a6bc1';
 
@@ -12,7 +11,6 @@ const stats = [
 
 export default function AboutSection() {
   const ref = useRef(null);
-  const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const yTitle = useTransform(scrollYProgress, [0, 1], [0, -80]);

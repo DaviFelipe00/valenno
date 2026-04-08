@@ -1,11 +1,10 @@
 export const translations = {
   pt: {
     nav: {
-      offers: 'OFERTAS',
-      approach: 'ABORDAGEM',
+      home: 'INÍCIO',
       expertises: 'ESPECIALIDADES',
-      projects: 'PROJETOS',
       about: 'SOBRE',
+      contactLink: 'CONTATO',
       contact: 'Fale Conosco',
     },
     hero: {
@@ -59,11 +58,10 @@ export const translations = {
   },
   en: {
     nav: {
-      offers: 'OFFERS',
-      approach: 'APPROACH',
+      home: 'HOME',
       expertises: 'EXPERTISES',
-      projects: 'PROJECTS',
       about: 'ABOUT',
+      contactLink: 'CONTACT',
       contact: 'Contact Us',
     },
     hero: {

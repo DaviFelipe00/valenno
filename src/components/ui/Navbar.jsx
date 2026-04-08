@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 const BRAND_DARK = '#155fa0';
@@ -18,11 +18,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: t.nav.offers, href: '#offer' },
-    { name: t.nav.approach, href: '#approach' },
+    { name: t.nav.home, href: '#home' },
     { name: t.nav.expertises, href: '#expertises' },
-    { name: t.nav.projects, href: '#projects' },
     { name: t.nav.about, href: '#about' },
+    { name: t.nav.contactLink, href: '#contact' },
   ];
 
   return (
@@ -40,7 +39,7 @@ export default function Navbar() {
         <div className="container mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between">
 
           {/* Logo image */}
-          <a href="/" className="flex items-center">
+          <a href="#home" className="flex items-center">
             <img src="/logo.png" alt="Valenno" className="h-9 w-auto" />
           </a>
 

@@ -9,6 +9,9 @@ export default {
       colors: {
         'valenno-blue': '#1a6bc1',   // Exact brand blue from logo
         'valenno-dark': '#0f1b2d',   // Deep navy for contrast
+        'valenno-light': '#f8fafc',
+        'valenno-accent': '#1a6bc1',
+        'valenno-secondary': '#5aaee8',
         background: '#f8fafc',
       },
       fontFamily: {

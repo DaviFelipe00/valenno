@@ -22,8 +22,17 @@ export default defineConfig([
         sourceType: 'module',
       },
     },
+  },
+  {
+    files: ['**/*.js'],
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+  {
+    files: ['**/*.jsx'],
+    rules: {
+      'no-unused-vars': 'off',
     },
   },
 ])

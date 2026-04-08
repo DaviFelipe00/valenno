@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useLanguage } from '../../context/LanguageContext';
+import { motion } from 'framer-motion';
+import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 

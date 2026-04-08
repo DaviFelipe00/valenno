@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 const BRAND_DARK = '#155fa0';

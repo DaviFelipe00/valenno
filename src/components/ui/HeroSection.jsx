@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../context/language-context';
 
 // Word-by-word stagger reveal — clean, cinematic, premium
 const AnimatedHeadline = ({ text, highlightLast = false }) => {
@@ -44,7 +44,7 @@ export default function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative min-h-[100svh] w-full flex flex-col bg-transparent">
+    <section id="home" className="relative min-h-[100svh] w-full flex flex-col bg-transparent">
       <div className="container mx-auto px-6 md:px-12 lg:px-20 flex-1 flex flex-col justify-center relative z-10 pt-32 pb-24">
 
         {/* Central vertically-centered Hero block */}
