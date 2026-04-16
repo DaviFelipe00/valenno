@@ -53,7 +53,7 @@ export default function HeroSection() {
           {/* Main headline with word-by-word reveal */}
           <h1 className="text-[42px] md:text-[60px] lg:text-[76px] xl:text-[88px] font-bold text-gray-900 tracking-tight leading-[1.05]">
             <AnimatedHeadline
-              text="Transformando ideias em soluções inovadoras."
+              text={t.hero.title}
               highlightLast={true}
             />
           </h1>
@@ -65,7 +65,7 @@ export default function HeroSection() {
             transition={{ duration: 0.7, delay: 0.9 }}
             className="text-gray-500 text-base md:text-lg lg:text-xl font-light leading-relaxed max-w-xl"
           >
-            Engenharia, estratégia e tecnologia de ponta — do conceito à escala global.
+            {t.hero.subtitle}
           </motion.p>
 
           {/* CTA cluster */}
@@ -90,7 +90,7 @@ export default function HeroSection() {
               href="#about"
               className="text-sm text-gray-500 hover:text-[#1a6bc1] font-medium transition-colors flex items-center gap-1.5 group"
             >
-              <span>Saiba mais</span>
+              <span>{t.hero.secondaryCta}</span>
               <span className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">↓</span>
             </a>
           </motion.div>

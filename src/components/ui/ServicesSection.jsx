@@ -81,7 +81,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-gray-500 text-base max-w-sm lg:text-right font-light leading-relaxed"
           >
-            Serviços desenhados para acelerar a sua transformação digital.
+            {t.services.paragraph}
           </motion.p>
         </div>
 

@@ -1,16 +1,12 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 
-const stats = [
-  { value: '15+', label: 'Anos de Experiência' },
-  { value: '200+', label: 'Projetos Entregues' },
-  { value: '100%', label: 'Taxa de Entrega' },
-];
-
 export default function AboutSection() {
   const ref = useRef(null);
+  const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const yTitle = useTransform(scrollYProgress, [0, 1], [0, -80]);
@@ -52,9 +48,8 @@ export default function AboutSection() {
             </motion.h2>
           </motion.div>
 
-          {/* Right: paragraph + stats */}
+          {/* Right: paragraph */}
           <div className="w-full lg:w-7/12 xl:w-2/3 flex flex-col gap-12 lg:gap-16">
-
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -62,29 +57,54 @@ export default function AboutSection() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-gray-600 text-lg md:text-xl lg:text-2xl font-light leading-[1.7] max-w-2xl"
             >
-              Nossa equipe de engenheiros e estrategistas trabalha para traduzir o caos operacional do seu negócio em{' '}
-              <span className="text-gray-900 font-medium">ecossistemas digitais limpos, escaláveis e absolutos.</span>
+              {t.about.paragraph1}
             </motion.p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 lg:gap-8 pt-10 border-t border-gray-100">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 * i }}
-                  className="flex flex-col gap-2"
-                >
-                  <span className="text-3xl md:text-4xl lg:text-5xl font-light" style={{ color: BRAND }}>{stat.value}</span>
-                  <span className="text-[11px] md:text-xs text-gray-500 font-medium tracking-wide uppercase">{stat.label}</span>
-                </motion.div>
-              ))}
-            </div>
-
           </div>
         </div>
+
+        <motion.div
+          id="team"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="mt-20 lg:mt-24 border-t border-gray-100 pt-12 lg:pt-16"
+        >
+          <div className="flex flex-col items-center gap-10 lg:gap-12">
+            <h2 className="text-center text-4xl md:text-5xl lg:text-[56px] font-black text-gray-900 leading-[1.05] tracking-tight">
+              <span style={{ color: BRAND }}>{t.team.title}</span>
+            </h2>
+            <div className="w-full max-w-5xl">
+              <div className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-[#0d2d52] p-8 md:p-10 lg:p-12 shadow-[0_24px_80px_rgba(15,23,42,0.18)]">
+                <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#1a6bc1]/20 blur-3xl" />
+                <div className="absolute left-10 bottom-0 h-28 w-28 rounded-full bg-white/10 blur-3xl" />
+                <div className="relative z-10 flex flex-col gap-8">
+                  <p className="max-w-3xl text-xl md:text-2xl lg:text-[30px] font-light leading-[1.5] text-white">
+                    {t.team.highlight}
+                  </p>
+                  <p className="max-w-3xl text-sm md:text-base leading-7 text-slate-300">
+                    {t.team.paragraph}
+                  </p>
+                  <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-8 md:max-w-xl">
+                    {t.about.stats.map((stat, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.15 * i }}
+                        className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 backdrop-blur-sm"
+                      >
+                        <span className="block text-3xl md:text-4xl lg:text-5xl font-light text-white">{stat.value}</span>
+                        <span className="mt-2 block text-[11px] md:text-xs font-medium uppercase tracking-wide text-slate-300">{stat.label}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

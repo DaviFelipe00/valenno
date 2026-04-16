@@ -21,6 +21,7 @@ export default function Navbar() {
     { name: t.nav.home, href: '#home' },
     { name: t.nav.expertises, href: '#expertises' },
     { name: t.nav.about, href: '#about' },
+    { name: t.nav.team, href: '#team' },
     { name: t.nav.contactLink, href: '#contact' },
   ];
 

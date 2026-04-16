@@ -1,14 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 const BRAND_DARK = '#155fa0';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
 export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
-  const inputTypes = ['text', 'email', 'tel', 'text'];
+  const inputTypes = ['email', 'tel', 'text'];
+  const [formData, setFormData] = useState({
+    email: '',
+    phone: '',
+    company: '',
+  });
+
+  const handleChange = (field) => (event) => {
+    setFormData((current) => ({
+      ...current,
+      [field]: event.target.value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!WHATSAPP_NUMBER) {
+      window.alert('Defina VITE_WHATSAPP_NUMBER para ativar o redirecionamento para o WhatsApp.');
+      return;
+    }
+
+    const message = [
+      'Quero Evoluir Minha Empresa',
+      '',
+      `Email: ${formData.email}`,
+      `Telefone: ${formData.phone}`,
+      `Empresa: ${formData.company}`,
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <footer id="contact" className="relative bg-transparent overflow-hidden">
@@ -26,7 +59,7 @@ export default function Footer() {
               className="flex items-center gap-3 mb-5"
             >
               <span className="w-8 h-[2px] rounded-full" style={{ backgroundColor: BRAND }} />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase" style={{ color: BRAND }}>Fale Conosco</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] uppercase" style={{ color: BRAND }}>{t.footer.eyebrow}</span>
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -40,7 +73,7 @@ export default function Footer() {
             </motion.h2>
           </div>
           <p className="text-gray-500 text-sm max-w-xs leading-relaxed font-light">
-            Conte-nos sobre o seu projeto e entramos em contacto em até 24h.
+            {t.footer.description}
           </p>
         </div>
 
@@ -50,38 +83,52 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="w-full bg-white/75 backdrop-blur-3xl border border-gray-200 rounded-3xl p-8 lg:p-12 shadow-xl mb-20 lg:mb-32"
+          className="w-full max-w-xl bg-white/75 backdrop-blur-3xl border border-gray-200 rounded-3xl p-6 lg:p-8 shadow-xl mb-20 lg:mb-32"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {t.footer.placeholders.map((placeholder, idx) => (
-              <div key={idx}>
-                <label className="block text-[10px] font-bold tracking-[0.18em] text-gray-400 uppercase mb-2 ml-1">
-                  {placeholder}
-                </label>
-                <input
-                  type={inputTypes[idx]}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 text-gray-900 text-sm focus:outline-none focus:bg-white transition-all duration-200"
-                  onFocus={e => { e.target.style.borderColor = BRAND; e.target.style.boxShadow = `0 0 0 4px rgba(26,107,193,0.1)`; }}
-                  onBlur={e => { e.target.style.borderColor = '#e5e7eb'; e.target.style.boxShadow = 'none'; }}
-                />
-              </div>
-            ))}
-          </div>
+          <form onSubmit={handleSubmit}>
+            <div className="flex flex-col gap-4">
+              {t.footer.placeholders.map((placeholder, idx) => (
+                <div key={idx}>
+                  <label className="block text-[10px] font-bold tracking-[0.18em] text-gray-400 uppercase mb-2 ml-1">
+                    {placeholder}
+                  </label>
+                  <input
+                    type={inputTypes[idx]}
+                    value={
+                      idx === 0 ? formData.email :
+                      idx === 1 ? formData.phone :
+                      formData.company
+                    }
+                    onChange={
+                      idx === 0 ? handleChange('email') :
+                      idx === 1 ? handleChange('phone') :
+                      handleChange('company')
+                    }
+                    required
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 text-sm focus:outline-none focus:bg-white transition-all duration-200"
+                    onFocus={e => { e.target.style.borderColor = BRAND; e.target.style.boxShadow = `0 0 0 4px rgba(26,107,193,0.1)`; }}
+                    onBlur={e => { e.target.style.borderColor = '#e5e7eb'; e.target.style.boxShadow = 'none'; }}
+                  />
+                </div>
+              ))}
+            </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mt-8 pt-8 border-t border-gray-100">
-            <p className="text-xs text-gray-400 max-w-xs leading-relaxed">
-              Ao enviar, concorda com nossa Política de Privacidade.
-            </p>
-            <motion.button
-              whileHover={{ scale: 1.04, backgroundColor: BRAND_DARK }}
-              whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-white text-sm font-bold tracking-wide transition-colors duration-300 shadow-lg shrink-0"
-              style={{ backgroundColor: BRAND, boxShadow: '0 8px 24px rgba(26,107,193,0.25)' }}
-            >
-              {t.footer.button}
-              <span className="opacity-70 group-hover:translate-x-1 transition-transform">→</span>
-            </motion.button>
-          </div>
+            <div className="flex flex-col items-start gap-5 mt-6 pt-6 border-t border-gray-100">
+              <p className="text-xs text-gray-400 leading-relaxed">
+                {t.footer.privacy}
+              </p>
+              <motion.button
+                type="submit"
+                whileHover={{ scale: 1.04, backgroundColor: BRAND_DARK }}
+                whileTap={{ scale: 0.97 }}
+                className="group inline-flex items-center gap-3 px-7 py-3 rounded-full text-white text-sm font-bold tracking-wide transition-colors duration-300 shadow-lg shrink-0"
+                style={{ backgroundColor: BRAND, boxShadow: '0 8px 24px rgba(26,107,193,0.25)' }}
+              >
+                {t.footer.button}
+                <span className="opacity-70 group-hover:translate-x-1 transition-transform">→</span>
+              </motion.button>
+            </div>
+          </form>
         </motion.div>
       </div>
 

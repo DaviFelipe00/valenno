@@ -4,55 +4,64 @@ export const translations = {
       home: 'INÍCIO',
       expertises: 'ESPECIALIDADES',
       about: 'SOBRE',
+      team: 'NOSSO TIME',
       contactLink: 'CONTATO',
-      contact: 'Fale Conosco',
+      contact: 'Fale com nosso time',
     },
     hero: {
       cta: 'Iniciar um projeto',
-      subtitle_1: 'Transformando ideias em soluções ',
-      subtitle_bold: 'inovadoras.',
+      title: 'Transformamos estratégia e tecnologia em lucro real.',
+      subtitle: 'Sua estratégia focada no lucro.',
+      secondaryCta: 'Saiba mais',
     },
     about: {
       title: 'O QUE NOS MOVE',
-      paragraph1: 'Acreditamos que a verdadeira vanguarda tecnológica não surge de complexidade excessiva, mas sim da pureza arquitetural.',
-      paragraph2: 'Nossa equipe de engenheiros e estrategistas trabalha para traduzir o caos operacional do seu negócio em ecossistemas digitais limpos, escaláveis e absolutos.',
+      paragraph1: 'Nossa missão é arquitetar estruturas de alta performance que convertem estratégia e tecnologia em lucro real para empresas de elite.',
+      paragraph2: '',
       stats: [
-        { value: '15+', label: 'Anos de Experiência' },
-        { value: '200+', label: 'Projetos Globais' },
-        { value: '100%', label: 'Taxa de Entrega' }
+        { value: '100+', label: 'Projetos' },
+        { value: '100%', label: 'Entrega' }
       ]
+    },
+    team: {
+      title: 'Nosso time',
+      paragraph: 'Nossa missão é arquitetar estruturas de alta performance que convertem estratégia e tecnologia em lucro real para empresas de elite.',
+      highlight: 'Nosso time une visão estratégica, execução rigorosa e tecnologia aplicada para construir operações que crescem com previsibilidade, margem e impacto real.',
     },
     services: {
       subtitle: 'Especialidades',
-      paragraph: 'Serviços desenhados para acelerar a sua transformação digital e estabelecer a liderança absoluta no mercado.',
+      paragraph: 'Frentes estratégicas desenhadas para acelerar crescimento, eficiência e posicionamento.',
       items: [
         {
           number: '01',
-          title: 'Engenharia sob Medida',
-          description: 'Aplicações web e mobile projetadas com frameworks modernos para escalar com o seu negócio através da melhor engenharia disponível no mercado.',
+          title: 'Inteligência de Mercado & BI',
+          description: 'Diagnóstico estratégico, leitura de cenário e decisões guiadas por dados para posicionar sua empresa onde o lucro acontece.',
         },
         {
           number: '02',
-          title: 'Arquitetura Cloud',
-          description: 'Infraestruturas resilientes, seguras e de alta performance implantadas sobre AWS, Azure e GCP para garantir máximo desempenho global.',
+          title: 'Ecossistema Digital & IA',
+          description: 'Estruturas digitais integradas com automação e inteligência artificial para ampliar eficiência operacional e vantagem competitiva.',
         },
         {
           number: '03',
-          title: 'IA & Machine Learning',
-          description: 'Automação inteligente e integração de modelos preditivos profundos que revolucionam fluxos corporativos e a tomada de decisão.',
+          title: 'Growth',
+          description: 'Operações de crescimento orientadas por performance, conversão e previsibilidade para transformar estratégia em receita.',
         },
         {
           number: '04',
-          title: 'Cibersegurança',
-          description: 'Nível corporativo severo com auditorias avançadas, testes de penetração constantes e implementações rigorosas de Zero-Trust.',
+          title: 'Valenno Mastery',
+          description: 'Consultoria educacional para times, empresas e negócios que precisam desenvolver repertório, execução e alta performance.',
         }
       ]
     },
     footer: {
       title_1: 'Inicie seu ',
       title_bold: 'projeto.',
-      placeholders: ['NOME E SOBRENOME', 'EMAIL', 'TELEFONE', 'EMPRESA'],
-      button: 'Enviar Mensagem',
+      eyebrow: 'Fale com nosso time',
+      description: 'Preencha seus dados e continue a conversa pelo WhatsApp.',
+      placeholders: ['Email', 'Telefone (WhatsApp)', 'Empresa'],
+      button: 'Quero Evoluir Minha Empresa',
+      privacy: 'Ao continuar, você será redirecionado para o WhatsApp com sua mensagem preenchida.',
       websiteBy: 'WEBSITE BY VALENNO STUDIO'
     }
   },
@@ -61,55 +70,64 @@ export const translations = {
       home: 'HOME',
       expertises: 'EXPERTISES',
       about: 'ABOUT',
+      team: 'OUR TEAM',
       contactLink: 'CONTACT',
-      contact: 'Contact Us',
+      contact: 'Talk to our team',
     },
     hero: {
       cta: 'Start a project',
-      subtitle_1: 'Transforming ideas into ',
-      subtitle_bold: 'innovative ',
+      title: 'We turn strategy and technology into real profit.',
+      subtitle: 'Your strategy focused on profit.',
+      secondaryCta: 'Learn more',
     },
     about: {
       title: 'WHAT DRIVES US',
-      paragraph1: 'We believe that the true technological vanguard does not arise from excessive complexity, but from architectural purity.',
-      paragraph2: 'Our team of engineers and strategists work to translate the operational chaos of your business into clean, scalable, and absolute digital ecosystems.',
+      paragraph1: 'Our mission is to architect high-performance structures that convert strategy and technology into real profit for elite companies.',
+      paragraph2: '',
       stats: [
-        { value: '15+', label: 'Years of Experience' },
-        { value: '200+', label: 'Global Projects' },
-        { value: '100%', label: 'Delivery Rate' }
+        { value: '100+', label: 'Projects' },
+        { value: '100%', label: 'Delivery' }
       ]
+    },
+    team: {
+      title: 'Our team',
+      paragraph: 'Our mission is to architect high-performance structures that convert strategy and technology into real profit for elite companies.',
+      highlight: 'Our team combines strategic vision, rigorous execution, and applied technology to build operations that scale with predictability, margin, and real impact.',
     },
     services: {
       subtitle: 'Expertises',
-      paragraph: 'Services designed to accelerate your digital transformation and establish absolute market leadership.',
+      paragraph: 'Strategic fronts designed to accelerate growth, efficiency, and market positioning.',
       items: [
         {
           number: '01',
-          title: 'Custom Engineering',
-          description: 'Web and mobile applications designed with modern frameworks to scale with your business through the best engineering on the market.',
+          title: 'Market Intelligence & BI',
+          description: 'Strategic diagnosis, scenario analysis, and data-guided decisions to position your company where profit happens.',
         },
         {
           number: '02',
-          title: 'Cloud Architecture',
-          description: 'Resilient, secure, and high-performance infrastructures deployed on AWS, Azure, and GCP to ensure maximum global performance.',
+          title: 'Digital Ecosystem & AI',
+          description: 'Integrated digital structures with automation and artificial intelligence to expand operational efficiency and competitive advantage.',
         },
         {
           number: '03',
-          title: 'AI & Machine Learning',
-          description: 'Intelligent automation and integration of deep predictive models that revolutionize corporate workflows and decision-making.',
+          title: 'Growth',
+          description: 'Growth operations driven by performance, conversion, and predictability to turn strategy into revenue.',
         },
         {
           number: '04',
-          title: 'Cybersecurity',
-          description: 'Severe enterprise-grade protection with advanced auditing, continuous penetration testing, and rigorous Zero-Trust implementations.',
+          title: 'Valenno Mastery',
+          description: 'Educational consulting for teams, companies, and businesses that need stronger execution, repertoire, and high performance.',
         }
       ]
     },
     footer: {
       title_1: 'Start your ',
       title_bold: 'project.',
-      placeholders: ['FULL NAME', 'EMAIL', 'PHONE NUMBER', 'COMPANY'],
-      button: 'Send Message',
+      eyebrow: 'Talk to our team',
+      description: 'Fill in your details and continue the conversation on WhatsApp.',
+      placeholders: ['Email', 'Phone (WhatsApp)', 'Company'],
+      button: 'I Want to Grow My Business',
+      privacy: 'By continuing, you will be redirected to WhatsApp with your message prefilled.',
       websiteBy: 'WEBSITE BY VALENNO STUDIO'
     }
   }
