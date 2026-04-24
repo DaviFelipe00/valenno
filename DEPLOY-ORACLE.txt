@@ -1,0 +1,131 @@
+VALENNO - INSTRUCOES DE DEPLOY E OPERACAO
+Atualizado em: 2026-04-24
+
+1. O QUE FOI AJUSTADO NO SITE
+
+- Header reorganizado para ficar mais limpo.
+- Botao "Fale com nosso time" reduzido e apontando para o WhatsApp.
+- Espacamento do topo ajustado para evitar links colados na logo.
+- Secao "Stack tecnico que utilizamos" corrigida:
+  - "WhatsApp" -> "AWS"
+  - "R Language" -> "Google Cloud"
+- Performance da home melhorada:
+  - fundo 3D passou a carregar de forma lazy
+  - fundo 3D desativado em telas menores e em reduced motion
+  - configuracao grafica do canvas ficou mais leve
+
+2. O QUE FOI AJUSTADO NA VPS
+
+- Projeto Git organizado em:
+  /home/ubuntu/apps/valenno
+
+- Build publicada em:
+  /var/www/valenno
+
+- Nginx configurado para servir:
+  /var/www/valenno
+
+- Apache foi removido da frente do site para evitar conflito na porta 80.
+- Nginx esta ativo e servindo o site em producao.
+
+3. FLUXO CORRETO DE ATUALIZACAO DO SITE
+
+Sempre que houver push novo para a branch main:
+
+cd /home/ubuntu/apps/valenno
+./deploy.sh
+
+Esse script executa:
+- git pull origin main
+- npm install
+- npm run build
+- rsync da dist para /var/www/valenno
+- reload do nginx
+
+4. DEPLOY RAPIDO
+
+Quando a alteracao for so de layout, texto ou codigo sem dependencia nova:
+
+cd /home/ubuntu/apps/valenno
+./deploy-fast.sh
+
+Esse script:
+- faz git pull
+- gera build
+- cria backup da publicacao atual em /var/www/valenno-backups/current
+- publica a nova dist
+- recarrega o nginx
+
+5. ROLLBACK
+
+Se o ultimo deploy rapido quebrar algo:
+
+cd /home/ubuntu/apps/valenno
+./rollback.sh
+
+Esse script:
+- restaura /var/www/valenno-backups/current para /var/www/valenno
+- recarrega o nginx
+
+Observacao:
+- o rollback depende de backup criado anteriormente pelo deploy-fast.sh
+
+6. QUANDO USAR CADA SCRIPT
+
+Use ./deploy.sh quando:
+- package.json mudou
+- package-lock.json mudou
+- houve instalacao ou atualizacao de dependencia
+
+Use ./deploy-fast.sh quando:
+- mudou texto
+- mudou CSS
+- mudou componente React
+- mudou layout
+- nao houve mudanca de dependencia
+
+Use ./rollback.sh quando:
+- a ultima publicacao feita com deploy-fast.sh precisa voltar
+
+7. VERIFICACOES RAPIDAS
+
+Ver status do nginx:
+sudo systemctl status nginx --no-pager
+
+Testar resposta local do site:
+curl -I http://localhost
+
+Testar resposta publica pelo IP:
+curl -I http://147.15.36.147
+
+Validar configuracao do nginx:
+sudo nginx -t
+
+8. CAMINHOS IMPORTANTES
+
+Projeto Git:
+/home/ubuntu/apps/valenno
+
+Pasta publicada pelo nginx:
+/var/www/valenno
+
+Backup da ultima publicacao:
+/var/www/valenno-backups/current
+
+Arquivo de configuracao do nginx:
+/etc/nginx/sites-available/default
+
+9. COMANDO PADRAO DE DEPLOY MANUAL
+
+cd /home/ubuntu/apps/valenno
+git pull origin main
+npm install
+npm run build
+sudo rsync -av --delete dist/ /var/www/valenno/
+sudo systemctl reload nginx
+
+10. OBSERVACOES FINAIS
+
+- Se o site nao refletir a mudanca de imediato no navegador, testar com Ctrl+F5 ou aba anonima.
+- O site esta respondendo com nginx na porta 80.
+- O deploy foi validado com resposta HTTP 200 local e publica.
