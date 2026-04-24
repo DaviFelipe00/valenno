@@ -7,14 +7,14 @@ function getInitialState() {
     return false;
   }
 
-  return !window.matchMedia('(max-width: 1024px), (prefers-reduced-motion: reduce)').matches;
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 export default function HomeBackground() {
   const [enabled, setEnabled] = useState(getInitialState);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(max-width: 1024px), (prefers-reduced-motion: reduce)');
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncState = () => setEnabled(!mediaQuery.matches);
 
     syncState();
@@ -29,7 +29,7 @@ export default function HomeBackground() {
 
   return (
     <Canvas
-      dpr={[1, 1.25]}
+      dpr={[1, 1.2]}
       camera={{ position: [0, 0, 5], fov: 45 }}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
     >
