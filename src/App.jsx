@@ -1,7 +1,5 @@
-import React, { Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { Canvas } from '@react-three/fiber';
-import Scene from './components/canvas/Scene';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/ui/Navbar';
 import HeroSection from './components/ui/HeroSection';
 import AboutSection from './components/ui/AboutSection';
@@ -10,17 +8,17 @@ import Footer from './components/ui/Footer';
 import PortfolioPage from './components/ui/PortfolioPage';
 import NoticiasPage from './components/ui/NoticiasPage';
 
+const HomeBackground = lazy(() => import('./components/canvas/HomeBackground'));
+
 /* ─── Home page (original single-page) ─── */
 function HomePage() {
   return (
     <>
       {/* 3D White Liquid Background - Fixed globally behind all z-indexes */}
       <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-slate-50">
-        <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-          <Suspense fallback={null}>
-            <Scene />
-          </Suspense>
-        </Canvas>
+        <Suspense fallback={null}>
+          <HomeBackground />
+        </Suspense>
       </div>
 
       {/* Glass UI Layer */}

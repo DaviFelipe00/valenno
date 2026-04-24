@@ -21,8 +21,8 @@ const TOOLS = [
   { src: '/img/ferramentas/n8n-logo-removebg-preview.png',                               alt: 'N8N'             },
   { src: '/img/ferramentas/claude-ai-logo-d862-removebg-preview.png',                    alt: 'Claude AI'       },
   { src: '/img/ferramentas/meta-logo-transparent-free-png-removebg-preview.png',         alt: 'Meta'            },
-  { src: '/img/ferramentas/R-removebg-preview.png',                                      alt: 'R Language'      },
-  { src: '/img/ferramentas/WhatsApp_Image_2026-04-23_at_13.22.46-removebg-preview (1).png', alt: 'WhatsApp'    },
+  { src: '/img/ferramentas/R-removebg-preview.png',                                      alt: 'Google Cloud'   },
+  { src: '/img/ferramentas/WhatsApp_Image_2026-04-23_at_13.22.46-removebg-preview (1).png', alt: 'AWS'         },
 ];
 
 /* ─── SERVICE CARDS ─── */

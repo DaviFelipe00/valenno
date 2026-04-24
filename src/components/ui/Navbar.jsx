@@ -6,6 +6,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 const BRAND = '#1a6bc1';
 const BRAND_DARK = '#155fa0';
+const WHATSAPP_URL = 'https://wa.me/5581986625142?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Valenno%20e%20quero%20evoluir%20minha%20empresa.';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,19 +50,19 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-white/90 backdrop-blur-2xl border-b border-gray-200 shadow-sm py-4'
-            : 'bg-transparent py-6 lg:py-8'
+            ? 'bg-white/90 backdrop-blur-2xl border-b border-gray-200 shadow-sm py-3'
+            : 'bg-transparent py-5 lg:py-6'
         }`}
       >
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between">
+        <div className="container mx-auto px-6 md:px-10 lg:px-16 xl:px-20 flex items-center gap-6 xl:gap-10">
 
           {/* Logo */}
-          <NavLink to="/" className="flex items-center">
-            <img src="/logo.png" alt="Valenno" className="h-9 w-auto" />
+          <NavLink to="/" className="flex items-center shrink-0">
+            <img src="/logo.png" alt="Valenno" className="h-8 xl:h-9 w-auto" />
           </NavLink>
 
           {/* Desktop nav links */}
-          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8 min-w-0">
             {navLinks.map((link) => {
               const isActive = (link.href === '/portfolio' && isPortfolio) || (link.href === '/noticias' && isNoticias);
               return link.isRoute && !link.href.startsWith('/#') ? (
@@ -101,12 +102,14 @@ export default function Navbar() {
           </div>
 
           {/* CTA — desktop */}
-          <div className="hidden lg:block">
+          <div className="hidden lg:block shrink-0">
             <motion.a
-              href={isAltPage ? '/#contact' : '#contact'}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 text-[11px] font-bold tracking-widest uppercase transition-all duration-300"
+              className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full border text-[10px] xl:text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 whitespace-nowrap"
               style={{ borderColor: BRAND, color: BRAND }}
               onMouseEnter={e => { e.currentTarget.style.backgroundColor = BRAND; e.currentTarget.style.color = '#fff'; }}
               onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = BRAND; }}
@@ -169,7 +172,9 @@ export default function Navbar() {
             )}
             <div className="h-px w-32 bg-white/20" />
             <motion.a
-              href={isAltPage ? '/#contact' : '#contact'}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}

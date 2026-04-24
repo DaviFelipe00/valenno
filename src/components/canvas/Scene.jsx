@@ -66,11 +66,11 @@ export function FloatingGlass() {
 export default function Scene() {
   return (
     <>
-      <ambientLight intensity={1.5} color="#ffffff" />
+      <ambientLight intensity={1.15} color="#ffffff" />
       {/* Intense Corporate Blue directional light casting deep sapphire reflections on the white silky liquid */}
-      <directionalLight position={[10, 10, 10]} intensity={4} color="#3b82f6" />
-      <directionalLight position={[-10, -10, -10]} intensity={2} color="#ffffff" />
-      <directionalLight position={[0, 5, 10]} intensity={2} color="#60a5fa" />
+      <directionalLight position={[10, 10, 10]} intensity={2.8} color="#3b82f6" />
+      <directionalLight position={[-10, -10, -10]} intensity={1.2} color="#ffffff" />
+      <directionalLight position={[0, 5, 10]} intensity={1.1} color="#60a5fa" />
       
       {/* City/studio environment map makes the white metalness look incredible */}
       <Environment preset="city" />
