@@ -3,12 +3,12 @@
  * Busca notícias da API do bot e exibe com filtro por região + paginação.
  *
  * ⚠️  Troque API_BASE pela URL pública da instância do bot no Oracle Cloud.
- *     Ex: "http://163.176.183.234:8000"  (IP público da instância do bot)
+ *     Ex: "http://168.138.233.244:8000"  (IP público da instância do bot)
  */
 
 import React, { useState, useEffect, useCallback } from "react";
 
-const API_BASE = (import.meta.env.VITE_NEWS_API_BASE || "http://147.15.36.147:8000").replace(/\/$/, "");
+const API_BASE = "http://168.138.233.244:8000";
 
 const REGIOES_LABEL = {
   "Brasil": "🇧🇷 Brasil",
