@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/language-context';
 
 const BRAND = '#1a6bc1';
 const BRAND_DARK = '#155fa0';
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+const WHATSAPP_NUMBER = '5581986625142';
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -26,13 +26,10 @@ export default function Footer() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!WHATSAPP_NUMBER) {
-      window.alert('Defina VITE_WHATSAPP_NUMBER para ativar o redirecionamento para o WhatsApp.');
-      return;
-    }
+    const baseMessage = 'Não quero mais deixar dinheiro na mesa com processos lentos e sistemas ultrapassados. Quero agendar um diagnóstico com a Valenno para transformar minha tecnologia em uma máquina de receita.';
 
     const message = [
-      'Quero Evoluir Minha Empresa',
+      baseMessage,
       '',
       `Email: ${formData.email}`,
       `Telefone: ${formData.phone}`,
