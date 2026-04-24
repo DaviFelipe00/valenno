@@ -36,10 +36,14 @@ cd /home/ubuntu/apps/valenno
 ./deploy.sh
 
 Esse script executa:
-- git pull origin main
-- npm install
+- git fetch origin main
+- git reset --hard origin/main
+- git clean da raiz do repo, preservando scripts locais
+- limpeza de artefatos antigos na raiz (assets, favicon.svg, icons.svg, logo.png, dist)
+- npm ci
 - npm run build
 - rsync da dist para /var/www/valenno
+- correcao de permissoes do nginx
 - reload do nginx
 
 4. DEPLOY RAPIDO
@@ -50,10 +54,12 @@ cd /home/ubuntu/apps/valenno
 ./deploy-fast.sh
 
 Esse script:
-- faz git pull
+- faz git fetch/reset na main
+- limpa artefatos antigos da raiz do repo
 - gera build
 - cria backup da publicacao atual em /var/www/valenno-backups/current
 - publica a nova dist
+- corrige permissoes
 - recarrega o nginx
 
 5. ROLLBACK
@@ -76,6 +82,7 @@ Use ./deploy.sh quando:
 - package.json mudou
 - package-lock.json mudou
 - houve instalacao ou atualizacao de dependencia
+- voce quer sincronizar a VPS exatamente com origin/main
 
 Use ./deploy-fast.sh quando:
 - mudou texto
@@ -118,14 +125,46 @@ Arquivo de configuracao do nginx:
 9. COMANDO PADRAO DE DEPLOY MANUAL
 
 cd /home/ubuntu/apps/valenno
-git pull origin main
-npm install
+git fetch origin main
+git reset --hard origin/main
+git clean -fd --exclude=deploy.sh --exclude=deploy-fast.sh --exclude=rollback.sh --exclude=scripts-meta
+rm -rf dist assets favicon.svg icons.svg logo.png
+npm ci
 npm run build
 sudo rsync -av --delete dist/ /var/www/valenno/
+sudo chown -R www-data:www-data /var/www/valenno
+sudo find /var/www/valenno -type d -exec chmod 755 {} \;
+sudo find /var/www/valenno -type f -exec chmod 644 {} \;
 sudo systemctl reload nginx
 
-10. OBSERVACOES FINAIS
+10. DEPLOY AUTOMATICO VIA GITHUB ACTIONS
+
+Arquivo criado no repositório:
+.github/workflows/deploy.yml
+
+Esse workflow faz deploy automatico a cada push na branch main.
+
+Secrets que precisam ser configurados no GitHub:
+- VPS_HOST
+- VPS_USER
+- VPS_SSH_KEY
+
+Valores esperados:
+- VPS_HOST = IP ou dominio da VPS
+- VPS_USER = ubuntu
+- VPS_SSH_KEY = chave privada usada pelo GitHub Actions para acessar a VPS por SSH
+
+Fluxo do workflow:
+- conecta por SSH na VPS
+- entra em /home/ubuntu/apps/valenno
+- executa ./deploy.sh
+
+Observacao:
+- sem os secrets acima, o workflow nao consegue rodar
+- o deploy automatico nao substitui o rollback.sh; ele continua sendo a forma rapida de voltar a ultima publicacao
+11. OBSERVACOES FINAIS
 
 - Se o site nao refletir a mudanca de imediato no navegador, testar com Ctrl+F5 ou aba anonima.
 - O site esta respondendo com nginx na porta 80.
 - O deploy foi validado com resposta HTTP 200 local e publica.
+- O problema anterior do build na VPS foi causado por artefatos antigos na raiz do repo contaminando o index.html usado pelo Vite.
