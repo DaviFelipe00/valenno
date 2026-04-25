@@ -18,12 +18,6 @@ const REGIOES_LABEL = {
   "Ásia": "🌏 Ásia",
   "África": "🌍 África",
 };
-  "América do Norte": "🇺🇸 América do Norte",
-  "América Latina": "🌎 América Latina",
-  "Europa": "🇪🇺 Europa",
-  "Ásia": "🌏 Ásia",
-  "África": "🌍 África",
-};
 
 export default function NoticiasPage() {
   const [noticias, setNoticias]     = useState([]);
