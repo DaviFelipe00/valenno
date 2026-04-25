@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 
-const API_BASE = "http://168.138.233.244:8000";
+const API_BASE =
 
 const REGIOES_LABEL = {
   "Brasil": "🇧🇷 Brasil",
