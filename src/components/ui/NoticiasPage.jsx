@@ -8,10 +8,16 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 
-const API_BASE =
+const API_BASE = "";
 
 const REGIOES_LABEL = {
   "Brasil": "🇧🇷 Brasil",
+  "América do Norte": "🇺🇸 América do Norte",
+  "América Latina": "🌎 América Latina",
+  "Europa": "🇪🇺 Europa",
+  "Ásia": "🌏 Ásia",
+  "África": "🌍 África",
+};
   "América do Norte": "🇺🇸 América do Norte",
   "América Latina": "🌎 América Latina",
   "Europa": "🇪🇺 Europa",
@@ -106,14 +112,14 @@ export default function NoticiasPage() {
 
       {/* Estado: loading */}
       {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="max-w-3xl mx-auto flex flex-col gap-8">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="rounded-2xl bg-white/60 border border-slate-200 overflow-hidden animate-pulse">
-              <div className="h-44 bg-slate-200" />
-              <div className="p-5 space-y-3">
-                <div className="h-4 bg-slate-200 rounded w-1/3" />
-                <div className="h-5 bg-slate-200 rounded w-full" />
-                <div className="h-5 bg-slate-200 rounded w-4/5" />
+              <div className="w-full aspect-[2/1] bg-slate-200" />
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="h-4 bg-slate-200 rounded w-1/4" />
+                <div className="h-8 bg-slate-200 rounded w-full" />
+                <div className="h-20 bg-slate-200 rounded w-full" />
               </div>
             </div>
           ))}
@@ -144,55 +150,65 @@ export default function NoticiasPage() {
       {/* Grid de notícias */}
       {!loading && !erro && noticias.length > 0 && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="max-w-3xl mx-auto flex flex-col gap-8">
             {noticias.map((n) => (
               <a
                 key={n.id}
                 href={n.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl bg-white/70 backdrop-blur border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col"
+                className="group rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 flex flex-col"
               >
                 {/* Imagem */}
                 {n.image_url ? (
-                  <div className="h-44 overflow-hidden bg-slate-100">
+                  <div className="w-full aspect-[2/1] overflow-hidden bg-slate-100 relative">
                     <img
                       src={n.image_url}
                       alt={n.titulo}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => { e.target.parentElement.style.display = "none"; }}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                 ) : (
-                  <div className="h-44 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-4xl">
-                    📰
+                  <div className="w-full h-4 bg-gradient-to-r from-blue-600 to-indigo-700">
                   </div>
                 )}
 
                 {/* Conteúdo */}
-                <div className="p-5 flex flex-col flex-1">
+                <div className="p-6 sm:p-8 flex flex-col flex-1">
                   {/* Região + data */}
-                  <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
-                    <span>{REGIOES_LABEL[n.regiao] || n.regiao}</span>
-                    <span>{n.data_publicacao}</span>
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                      {n.categoria || REGIOES_LABEL[n.regiao] || n.regiao}
+                    </span>
+                    <span className="text-slate-300">•</span>
+                    <span className="text-xs font-semibold text-slate-400">
+                      {n.data_publicacao ? n.data_publicacao.split('-').reverse().join('/') : ''}
+                    </span>
                   </div>
 
                   {/* Título */}
-                  <h2 className="text-slate-900 font-semibold text-base leading-snug mb-3 line-clamp-3 group-hover:text-blue-700 transition-colors">
-                    {n.titulo}
+                  <h2 className="text-slate-900 font-extrabold text-2xl sm:text-3xl leading-snug mb-4 group-hover:text-blue-600 transition-colors">
+                    {n.titulo_traduzido || n.titulo}
                   </h2>
 
-                  {/* Resumo traduzido (se existir) */}
-                  {n.summary_translated && (
-                    <p className="text-slate-500 text-sm line-clamp-3 mt-auto">
-                      {n.summary_translated}
+                  {/* Texto Final Processado pela IA */}
+                  {n.texto_final && (
+                    <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-6 whitespace-pre-wrap">
+                      {n.texto_final}
                     </p>
                   )}
 
-                  {/* Autor */}
-                  {n.author_credit && (
-                    <p className="text-slate-400 text-xs mt-3">{n.author_credit}</p>
-                  )}
+                  {/* Rodapé do Card */}
+                  <div className="mt-auto pt-5 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-slate-400 text-sm font-medium">
+                      {n.author_credit ? `Por ${n.author_credit}` : ''}
+                    </span>
+                    <span className="text-blue-600 text-sm font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Ler na íntegra &rarr;
+                    </span>
+                  </div>
                 </div>
               </a>
             ))}
