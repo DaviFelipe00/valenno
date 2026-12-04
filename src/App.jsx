@@ -6,7 +6,6 @@ import AboutSection from './components/ui/AboutSection';
 import ServicesSection from './components/ui/ServicesSection';
 import Footer from './components/ui/Footer';
 import PortfolioPage from './components/ui/PortfolioPage';
-import NoticiasPage from './components/ui/NoticiasPage';
 
 const HomeBackground = lazy(() => import('./components/canvas/HomeBackground'));
 
@@ -44,16 +43,6 @@ function PortfolioWrapper() {
   );
 }
 
-/* ─── Noticias page ─── */
-function NoticiasWrapper() {
-  return (
-    <div className="relative z-10 w-full">
-      <NoticiasPage />
-      <Footer />
-    </div>
-  );
-}
-
 /* ─── App shell with shared Navbar ─── */
 function AppShell() {
   return (
@@ -62,7 +51,6 @@ function AppShell() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/portfolio" element={<PortfolioWrapper />} />
-        <Route path="/noticias" element={<NoticiasWrapper />} />
       </Routes>
     </div>
   );

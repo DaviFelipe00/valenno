@@ -14,7 +14,6 @@ export default function Navbar() {
   const { t } = useLanguage();
   const location = useLocation();
   const isPortfolio = location.pathname === '/portfolio';
-  const isNoticias   = location.pathname === '/noticias';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 60);
@@ -29,7 +28,7 @@ export default function Navbar() {
   }, [location.pathname]);
 
   /* Anchor links only apply when on the home page */
-  const isAltPage = isPortfolio || isNoticias;
+  const isAltPage = isPortfolio;
   const anchorPrefix = isAltPage ? '/' : '';
 
   const navLinks = [
@@ -38,7 +37,6 @@ export default function Navbar() {
     { name: t.nav.about,       href: isAltPage ? '/#about'        : '#about',      isRoute: isAltPage },
     { name: t.nav.team,        href: isAltPage ? '/#team'         : '#team',       isRoute: isAltPage },
     { name: 'PORTFÓLIO',       href: '/portfolio',                                isRoute: true        },
-    { name: 'NOTÍCIAS',        href: '/noticias',                                 isRoute: true        },
     { name: t.nav.contactLink, href: isAltPage ? '/#contact'      : '#contact',    isRoute: isAltPage },
   ];
 
@@ -64,7 +62,7 @@ export default function Navbar() {
           {/* Desktop nav links */}
           <div className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8 min-w-0">
             {navLinks.map((link) => {
-              const isActive = (link.href === '/portfolio' && isPortfolio) || (link.href === '/noticias' && isNoticias);
+              const isActive = link.href === '/portfolio' && isPortfolio;
               return link.isRoute && !link.href.startsWith('/#') ? (
                 <NavLink
                   key={link.name}
