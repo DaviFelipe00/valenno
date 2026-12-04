@@ -79,7 +79,7 @@ export default function HeroSection() {
               href="#contact"
               whileHover={{ scale: 1.04, backgroundColor: '#155fa0' }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#1a6bc1] text-white text-sm font-bold tracking-wide shadow-xl transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#1a6bc1] text-white text-sm font-bold tracking-wide shadow-xl"
               style={{ boxShadow: '0 8px 30px rgba(26,107,193,0.25)' }}
             >
               {t.hero.cta}

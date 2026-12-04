@@ -189,7 +189,7 @@ function PortfolioHero() {
             href="#portfolio-cards"
             whileHover={{ scale: 1.04, backgroundColor: BRAND_DK }}
             whileTap={{ scale: 0.97 }}
-            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-white text-sm font-bold tracking-wide shadow-xl transition-all duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-white text-sm font-bold tracking-wide shadow-xl"
             style={{ backgroundColor: BRAND, boxShadow: '0 8px 30px rgba(26,107,193,0.35)' }}
           >
             Ver o que entregamos
@@ -359,7 +359,7 @@ function MetricsSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: gi * 0.1 + mi * 0.08 }}
                   whileHover={{ scale: 1.02, y: -2 }}
-                  className="relative rounded-2xl p-6 overflow-hidden group transition-all duration-300"
+                  className="relative rounded-2xl p-6 overflow-hidden group transition-[background-color,border-color,box-shadow] duration-300"
                   style={{
                     background: 'rgba(255,255,255,0.04)',
                     border: `1px solid rgba(255,255,255,0.08)`,
@@ -441,9 +441,9 @@ function ServiceCards() {
               key={index}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: index * 0.08 }}
-              className="group relative bg-white rounded-2xl p-8 lg:p-10 border border-gray-100 shadow-sm overflow-hidden cursor-pointer transition-all duration-500"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
+              className="group relative bg-white rounded-2xl p-8 lg:p-10 border border-gray-100 shadow-sm overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-500"
               onMouseEnter={e => {
                 e.currentTarget.style.borderColor = '#dbeafe';
                 e.currentTarget.style.boxShadow = '0 20px 40px rgba(26,107,193,0.08)';
@@ -552,7 +552,7 @@ function IndustrySectors() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.09, ease: [0.25, 0.46, 0.45, 0.94] }}
                 whileHover={{ y: -8, scale: 1.03 }}
-                className="group relative rounded-2xl px-6 py-8 flex flex-col items-center text-center gap-4 cursor-default overflow-hidden transition-all duration-350"
+                className="group relative rounded-2xl px-6 py-8 flex flex-col items-center text-center gap-4 cursor-default overflow-hidden transition-[background-color,border-color,box-shadow] duration-300"
                 style={{
                   background: 'rgba(255,255,255,0.04)',
                   border: `1px solid rgba(255,255,255,0.08)`,
@@ -646,7 +646,7 @@ function IndustrySectors() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: 0.3 + i * 0.05 }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 transition-all duration-300 cursor-default"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 transition-[background-color,border-color,color] duration-300 cursor-default"
                     style={{
                       background: 'rgba(26,107,193,0.12)',
                       border: '1px solid rgba(26,107,193,0.25)',
@@ -720,7 +720,7 @@ function FinalCTA() {
           transition={{ delay: 0.2 }}
           whileHover={{ scale: 1.05, backgroundColor: BRAND_DK }}
           whileTap={{ scale: 0.97 }}
-          className="group shrink-0 inline-flex items-center gap-3 px-9 py-5 rounded-full text-white font-bold text-sm tracking-wide shadow-2xl transition-all duration-300"
+          className="group shrink-0 inline-flex items-center gap-3 px-9 py-5 rounded-full text-white font-bold text-sm tracking-wide shadow-2xl"
           style={{ backgroundColor: BRAND, boxShadow: '0 12px 40px rgba(26,107,193,0.45)' }}
         >
           Iniciar conversa agora
