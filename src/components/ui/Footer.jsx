@@ -80,7 +80,7 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="w-full max-w-xl bg-white/75 backdrop-blur-3xl border border-gray-200 rounded-3xl p-6 lg:p-8 shadow-xl mb-20 lg:mb-32"
+          className="w-full max-w-xl bg-white/90 lg:bg-white/75 lg:backdrop-blur-3xl border border-gray-200 rounded-3xl p-6 lg:p-8 shadow-xl mb-20 lg:mb-32"
         >
           <form onSubmit={handleSubmit}>
             <div className="flex flex-col gap-4">
@@ -130,7 +130,7 @@ export default function Footer() {
       </div>
 
       {/* Footer brand strip */}
-      <div className="relative z-10 border-t border-gray-200 bg-white/60 backdrop-blur-xl">
+      <div className="relative z-10 border-t border-gray-200 bg-white/85 lg:bg-white/60 lg:backdrop-blur-xl">
         <div className="container mx-auto px-6 md:px-12 lg:px-20 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
 
           <img src="/logo.png" alt="Valenno" className="h-8 w-auto" />

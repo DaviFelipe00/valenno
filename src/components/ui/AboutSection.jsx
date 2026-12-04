@@ -93,7 +93,7 @@ export default function AboutSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.15 * i }}
-                        className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 backdrop-blur-sm"
+                        className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 lg:backdrop-blur-sm"
                       >
                         <span className="block text-3xl md:text-4xl lg:text-5xl font-light text-white">{stat.value}</span>
                         <span className="mt-2 block text-[11px] md:text-xs font-medium uppercase tracking-wide text-slate-300">{stat.label}</span>

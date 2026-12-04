@@ -14,7 +14,7 @@ function HomePage() {
   return (
     <>
       {/* 3D White Liquid Background - Fixed globally behind all z-indexes */}
-      <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-slate-50">
+      <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-slate-50" style={{ transform: 'translateZ(0)' }}>
         <Suspense fallback={null}>
           <HomeBackground />
         </Suspense>
