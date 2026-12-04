@@ -8,9 +8,11 @@ const Card = ({ service, index }) => (
   <motion.div
     initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.6, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-    className="group bg-white rounded-2xl p-8 lg:p-10 border border-gray-100 shadow-sm transition-all duration-500 cursor-pointer relative overflow-hidden"
+    viewport={{ once: true, amount: 0.15 }}
+    // delay só entre cards da mesma linha (2 colunas); sem acumular na lista inteira
+    transition={{ duration: 0.5, delay: (index % 2) * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+    // CSS transition só em cor/sombra: `transition-all` brigava com o transform/opacity do framer-motion (pulo na entrada)
+    className="group bg-white rounded-2xl p-8 lg:p-10 border border-gray-100 shadow-sm transition-[border-color,box-shadow] duration-500 cursor-pointer relative overflow-hidden"
     style={{ '--brand': BRAND }}
     onMouseEnter={e => { e.currentTarget.style.borderColor = '#dbeafe'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(26,107,193,0.08)'; }}
     onMouseLeave={e => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)'; }}
