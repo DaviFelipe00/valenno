@@ -10,6 +10,11 @@ export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
   const inputTypes = ['email', 'tel', 'text'];
+  const inputAttrs = [
+    { name: 'email', autoComplete: 'email', inputMode: 'email' },
+    { name: 'phone', autoComplete: 'tel', inputMode: 'tel' },
+    { name: 'company', autoComplete: 'organization', inputMode: 'text' },
+  ];
   const [formData, setFormData] = useState({
     email: '',
     phone: '',
@@ -26,18 +31,31 @@ export default function Footer() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const baseMessage = 'Não quero mais deixar dinheiro na mesa com processos lentos e sistemas ultrapassados. Quero agendar um diagnóstico com a Valenno para transformar minha tecnologia em uma máquina de receita.';
-
+    const w = t.footer.whatsapp;
     const message = [
-      baseMessage,
+      w.intro,
       '',
-      `Email: ${formData.email}`,
-      `Telefone: ${formData.phone}`,
-      `Empresa: ${formData.company}`,
+      `${w.email}: ${formData.email.trim()}`,
+      `${w.phone}: ${formData.phone.trim()}`,
+      `${w.company}: ${formData.company.trim()}`,
     ].join('\n');
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // Celular: navega direto (abre o app do WhatsApp). window.open com 'noopener' abre aba em branco
+    // ou é bloqueado em vários navegadores móveis.
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      window.location.assign(whatsappUrl);
+      return;
+    }
+    // Desktop: nova aba via <a>, que não é bloqueada como popup
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   };
 
   return (
@@ -86,10 +104,14 @@ export default function Footer() {
             <div className="flex flex-col gap-4">
               {t.footer.placeholders.map((placeholder, idx) => (
                 <div key={idx}>
-                  <label className="block text-[10px] font-bold tracking-[0.18em] text-gray-400 uppercase mb-2 ml-1">
+                  <label htmlFor={`contact-${inputAttrs[idx].name}`} className="block text-[10px] font-bold tracking-[0.18em] text-gray-400 uppercase mb-2 ml-1">
                     {placeholder}
                   </label>
                   <input
+                    id={`contact-${inputAttrs[idx].name}`}
+                    name={inputAttrs[idx].name}
+                    autoComplete={inputAttrs[idx].autoComplete}
+                    inputMode={inputAttrs[idx].inputMode}
                     type={inputTypes[idx]}
                     value={
                       idx === 0 ? formData.email :
@@ -102,7 +124,7 @@ export default function Footer() {
                       handleChange('company')
                     }
                     required
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 text-sm focus:outline-none focus:bg-white transition-all duration-200"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 text-base sm:text-sm focus:outline-none focus:bg-white transition-[border-color,box-shadow,background-color] duration-200"
                     onFocus={e => { e.target.style.borderColor = BRAND; e.target.style.boxShadow = `0 0 0 4px rgba(26,107,193,0.1)`; }}
                     onBlur={e => { e.target.style.borderColor = '#e5e7eb'; e.target.style.boxShadow = 'none'; }}
                   />

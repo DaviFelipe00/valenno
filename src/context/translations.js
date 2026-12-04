@@ -62,6 +62,12 @@ export const translations = {
       placeholders: ['Email', 'Telefone (WhatsApp)', 'Empresa'],
       button: 'Quero Evoluir Minha Empresa',
       privacy: 'Ao continuar, você será redirecionado para o WhatsApp com sua mensagem preenchida.',
+      whatsapp: {
+        intro: 'Não quero mais deixar dinheiro na mesa com processos lentos e sistemas ultrapassados. Quero agendar um diagnóstico com a Valenno para transformar minha tecnologia em uma máquina de receita.',
+        email: 'Email',
+        phone: 'Telefone',
+        company: 'Empresa',
+      },
       websiteBy: 'WEBSITE BY VALENNO STUDIO'
     }
   },
@@ -128,6 +134,12 @@ export const translations = {
       placeholders: ['Email', 'Phone (WhatsApp)', 'Company'],
       button: 'I Want to Grow My Business',
       privacy: 'By continuing, you will be redirected to WhatsApp with your message prefilled.',
+      whatsapp: {
+        intro: "I don't want to leave money on the table with slow processes and outdated systems anymore. I'd like to schedule a diagnosis with Valenno to turn my technology into a revenue machine.",
+        email: 'Email',
+        phone: 'Phone',
+        company: 'Company',
+      },
       websiteBy: 'WEBSITE BY VALENNO STUDIO'
     }
   }
