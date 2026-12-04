@@ -29,7 +29,9 @@ export default function Navbar() {
 
   /* Anchor links only apply when on the home page */
   const isAltPage = isPortfolio;
-  const anchorPrefix = isAltPage ? '/' : '';
+  // Portfólio tem hero escuro: a barra fica sempre clara para o menu preto continuar legível
+  const solidBar = isScrolled || isPortfolio;
+  const linkText = 'whitespace-nowrap shrink-0 text-[12px] xl:text-[13px] 2xl:text-[14px] font-bold tracking-[0.12em] 2xl:tracking-[0.14em] uppercase text-black hover:text-[#1a6bc1] transition-colors';
 
   const navLinks = [
     { name: t.nav.home,        href: isAltPage ? '/'              : '#home',       isRoute: isAltPage },
@@ -47,12 +49,12 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
+          solidBar
             ? 'bg-white/90 backdrop-blur-2xl border-b border-gray-200 shadow-sm py-3'
             : 'bg-transparent py-5 lg:py-6'
         }`}
       >
-        <div className="container mx-auto px-6 md:px-10 lg:px-16 xl:px-20 flex items-center gap-6 xl:gap-10">
+        <div className="container mx-auto px-6 md:px-10 lg:px-8 xl:px-16 2xl:px-20 flex items-center gap-4 xl:gap-8 2xl:gap-10">
 
           {/* Logo */}
           <NavLink to="/" className="flex items-center shrink-0">
@@ -60,7 +62,7 @@ export default function Navbar() {
           </NavLink>
 
           {/* Desktop nav links */}
-          <div className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8 min-w-0">
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-6 2xl:gap-8 min-w-0">
             {navLinks.map((link) => {
               const isActive = link.href === '/portfolio' && isPortfolio;
               return link.isRoute && !link.href.startsWith('/#') ? (
@@ -69,13 +71,10 @@ export default function Navbar() {
                   to={link.href}
                   className="relative group"
                 >
-                  <span
-                    className="text-[11px] font-bold tracking-[0.16em] uppercase transition-colors"
-                    style={{ color: isActive ? BRAND : '' }}
-                  >
+                  <span className={linkText}>
                     {link.name}
                     <span
-                      className="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-300"
+                      className="absolute -bottom-1 left-0 h-[2px] rounded-full transition-all duration-300"
                       style={{
                         width: isActive ? '100%' : '0%',
                         backgroundColor: BRAND,
@@ -87,11 +86,11 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-[11px] font-bold tracking-[0.16em] text-gray-500 hover:text-gray-900 transition-colors uppercase relative group"
+                  className={`${linkText} relative group`}
                 >
                   {link.name}
                   <span
-                    className="absolute -bottom-0.5 left-0 w-0 h-[2px] group-hover:w-full transition-all duration-300 rounded-full"
+                    className="absolute -bottom-1 left-0 w-0 h-[2px] group-hover:w-full transition-all duration-300 rounded-full"
                     style={{ backgroundColor: BRAND }}
                   />
                 </a>
@@ -107,7 +106,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full border text-[10px] xl:text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3 lg:px-3.5 xl:px-5 py-2.5 rounded-full border text-[10px] xl:text-[11px] 2xl:text-[12px] font-bold tracking-[0.12em] 2xl:tracking-[0.16em] uppercase transition-all duration-300 whitespace-nowrap"
               style={{ borderColor: BRAND, color: BRAND }}
               onMouseEnter={e => { e.currentTarget.style.backgroundColor = BRAND; e.currentTarget.style.color = '#fff'; }}
               onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = BRAND; }}
@@ -119,9 +118,9 @@ export default function Navbar() {
           {/* Hamburger — mobile */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-gray-800 transition-colors focus:outline-none"
+            className="lg:hidden p-2 text-black transition-colors focus:outline-none"
           >
-            {isOpen ? <X className="w-7 h-7 text-white" /> : <Menu className="w-7 h-7" />}
+            {isOpen ? <X className={`w-7 h-7 ${solidBar ? 'text-black' : 'text-white'}`} /> : <Menu className="w-7 h-7" />}
           </button>
 
         </div>
